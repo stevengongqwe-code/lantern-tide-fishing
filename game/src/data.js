@@ -27,7 +27,7 @@ export const DAY_SECONDS = 180;
 export const TOTAL_DAYS = 3;
 
 export function spotAtX(x) {
-return SPOTS.find((s) => x >= s.x0 && x < s.x1) || SPOTS[1];
+return SPOTS.find((s) => x >= s.x0 && x <= s.x1) || SPOTS[1];
 }
 
 export function pickSpecies(spotId, lureTier, ringBonus, rand) {
