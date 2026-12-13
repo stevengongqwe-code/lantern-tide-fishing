@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — a night-market fishing day</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage">
+<canvas id="lake" width="1280" height="720" aria-label="Lantern Tide fishing lake"></canvas>
+
+<header id="topbar">
+<div class="brand"><span class="lantern-dot"></span><span>Lantern Tide<small>the night-market catch</small></span></div>
+<div class="stat"><label>Day</label><strong id="ui-day">1 / 3</strong></div>
+<div class="stat"><label>Light left</label><strong id="ui-clock">3:00</strong><div class="meter"><i id="ui-clock-fill"></i></div></div>
+<div class="stat"><label>Caught</label><strong id="ui-caught">0 fish</strong></div>
+<div class="stat"><label>Coins</label><strong id="ui-coins">0</strong></div>
+<div class="stat goal"><label>Market goal</label><strong id="ui-goal">0 / 900</strong><div class="meter gold"><i id="ui-goal-fill"></i></div></div>
+<button id="btn-sound" type="button" title="Sound on or off (M)">Sound on</button>
+</header>
+
+<aside id="panel">
+<nav id="tabs">
+<button type="button" data-tab="log" class="active">Catch log</button>
+<button type="button" data-tab="shop">Tackle shop</button>
+<button type="button" data-tab="guide">How to fish</button>
+</nav>
+<section id="tab-log" class="tab active">
+<div id="log-summary">No fish yet. The lanterns are lit, the water is listening.</div>
+<ul id="log-list"></ul>
+<div id="dex"></div>
+</section>
+<section id="tab-shop" class="tab">
+<p class="shop-note">Sell happens at dusk automatically. Spend coins now, cast better tonight.</p>
+<div id="shop-list"></div>
+</section>
+<section id="tab-guide" class="tab">
+<ol class="guide">
+<li><b>Aim</b> with the mouse or arrow keys. Reed shallows, lantern pier and the deep channel hold different fish.</li>
+<li><b>Hold SPACE or mouse</b> to charge the cast, release to throw. Landing in a glowing ring raises rare-fish odds.</li>
+<li><b>Wait</b> for the bobber to dip and the ring to flash, then <b>tap SPACE</b> to set the hook. Too early scares it off.</li>
+<li><b>Reel</b> by holding and releasing: keep the tension needle inside the green band. Red snaps the line, slack lets it slip.</li>
+<li>Fill the market goal in 3 days. Bigger fish fight harder and pay more.</li>
+</ol>
+</section>
+</aside>
+
+<div id="banner" class="hidden">
+<h1 id="banner-title">Lantern Tide</h1>
+<p id="banner-text"></p>
+<button id="banner-btn" type="button">Start day 1</button>
+</div>
+
+<div id="catch-card" class="hidden">
+<div class="catch-tag" id="catch-tag">New species</div>
+<canvas id="catch-fish" width="300" height="150"></canvas>
+<h2 id="catch-name">Silver Dace</h2>
+<p id="catch-meta">0.4 kg · 18 cm</p>
+<p id="catch-value">Worth 24 coins</p>
+<button id="catch-btn" type="button">Keep it, cast again</button>
+</div>
+
+<footer id="actionbar">
+<div id="prompt">Move to aim, hold SPACE to charge your cast.</div>
+<div id="gauge-wrap">
+<label id="gauge-label">Cast power</label>
+<div id="gauge"><i id="gauge-fill"></i><em id="gauge-zone"></em></div>
+</div>
+<div id="spot-readout">Spot: <b id="ui-spot">Lantern pier</b><span id="ui-spot-hint">steady bites, silver fish</span></div>
+</footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>

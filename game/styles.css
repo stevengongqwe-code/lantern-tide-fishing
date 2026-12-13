@@ -1,0 +1,57 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a1128; font-family: Georgia, 'Times New Roman', serif; color: #f4ead5; overflow: hidden; }
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; }
+#lake { position: absolute; inset: 0; width: 1280px; height: 720px; display: block; }
+#topbar { position: absolute; top: 0; left: 0; right: 0; height: 64px; display: flex; align-items: center; gap: 22px; padding: 8px 18px; background: linear-gradient(180deg, rgba(8,14,36,.92), rgba(8,14,36,.55) 80%, transparent); }
+.brand { font-size: 26px; font-weight: bold; letter-spacing: .5px; color: #ffd98a; display: flex; align-items: center; gap: 9px; }
+.brand small { display: block; font-size: 11px; font-weight: normal; color: #b9c6e8; letter-spacing: 2px; text-transform: uppercase; }
+.lantern-dot { width: 16px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff3c4, #ffb347 60%, #e07b2a); box-shadow: 0 0 18px 6px rgba(255,180,80,.65); }
+.stat label { display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #93a5cf; }
+.stat strong { font-size: 19px; color: #fff6e0; }
+.meter { width: 110px; height: 6px; background: rgba(255,255,255,.16); border-radius: 3px; margin-top: 3px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 100%; background: #7fd4c1; border-radius: 3px; transition: width .3s; }
+.meter.gold i { background: #ffcf5c; width: 0; }
+#btn-sound { margin-left: auto; background: rgba(20,32,68,.85); color: #dfe8ff; border: 1px solid #44588f; border-radius: 8px; padding: 7px 12px; font-family: inherit; cursor: pointer; }
+#panel { position: absolute; top: 76px; right: 14px; width: 300px; max-height: 520px; background: rgba(10,18,44,.88); border: 1px solid rgba(255,205,120,.35); border-radius: 14px; padding: 12px 14px; backdrop-filter: blur(3px); }
+#tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+#tabs button { flex: 1; background: rgba(255,255,255,.06); color: #c9d6f5; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; padding: 6px 2px; font-family: inherit; font-size: 13px; cursor: pointer; }
+#tabs button.active { background: #b3541e; color: #fff3dd; border-color: #ffb347; }
+.tab { display: none; }
+.tab.active { display: block; }
+#log-summary { font-size: 14px; color: #ffe3ae; margin-bottom: 8px; line-height: 1.35; }
+#log-list { list-style: none; max-height: 250px; overflow: hidden; }
+#log-list li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 2px; border-bottom: 1px dashed rgba(255,255,255,.14); font-size: 14px; }
+#log-list li b { color: #fff6e0; font-weight: normal; }
+#log-list li span { color: #9fd8c9; white-space: nowrap; }
+#log-list li .rare { color: #ffcf5c; }
+#dex { margin-top: 10px; font-size: 12px; color: #aebfe6; line-height: 1.7; }
+#dex .got { color: #ffd98a; }
+.shop-note { font-size: 13px; color: #c9d6f5; margin-bottom: 10px; line-height: 1.4; }
+.shop-item { border: 1px solid rgba(255,255,255,.15); border-radius: 10px; padding: 9px 11px; margin-bottom: 9px; background: rgba(255,255,255,.04); }
+.shop-item h3 { font-size: 16px; color: #ffe3ae; display: flex; justify-content: space-between; }
+.shop-item p { font-size: 13px; color: #c9d6f5; margin: 4px 0 8px; line-height: 1.35; }
+.shop-item button { background: #1d6f5f; color: #eafff8; border: 0; border-radius: 7px; padding: 6px 12px; font-family: inherit; cursor: pointer; }
+.shop-item button:disabled { background: #3a4566; color: #8fa0c4; cursor: default; }
+.guide { padding-left: 18px; font-size: 14px; line-height: 1.55; color: #dfe8ff; }
+.guide li { margin-bottom: 8px; }
+.guide b { color: #ffd98a; }
+#banner { position: absolute; left: 70px; top: 150px; width: 520px; background: rgba(8,14,36,.86); border: 1px solid rgba(255,205,120,.45); border-radius: 18px; padding: 30px 36px; }
+#banner h1 { font-size: 52px; color: #ffd98a; letter-spacing: 1px; }
+#banner p { font-size: 17px; line-height: 1.55; color: #e8eefc; margin: 14px 0 22px; }
+#banner-btn, #catch-btn { background: linear-gradient(180deg, #e07b2a, #b3541e); color: #fff6e0; border: 0; border-radius: 10px; padding: 13px 26px; font-family: inherit; font-size: 18px; cursor: pointer; box-shadow: 0 4px 18px rgba(224,123,42,.45); }
+.hidden { display: none !important; }
+#catch-card { position: absolute; left: 330px; top: 130px; width: 340px; text-align: center; background: linear-gradient(180deg, rgba(16,34,72,.96), rgba(10,20,48,.96)); border: 2px solid #ffcf5c; border-radius: 18px; padding: 18px 22px 22px; box-shadow: 0 18px 50px rgba(0,0,0,.55); }
+.catch-tag { display: inline-block; background: #b3541e; color: #fff3dd; border-radius: 20px; padding: 3px 14px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+#catch-name { font-size: 32px; color: #fff6e0; margin-top: 2px; }
+#catch-meta { color: #b9c6e8; font-size: 16px; margin: 5px 0; }
+#catch-value { color: #ffcf5c; font-size: 20px; margin-bottom: 16px; }
+#actionbar { position: absolute; left: 0; right: 0; bottom: 0; height: 86px; display: flex; align-items: center; gap: 28px; padding: 12px 22px; background: linear-gradient(0deg, rgba(8,14,36,.94), rgba(8,14,36,.6) 75%, transparent); }
+#prompt { width: 430px; font-size: 18px; line-height: 1.35; color: #fff3dd; }
+#gauge-wrap { flex: 1; }
+#gauge-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #93a5cf; }
+#gauge { position: relative; height: 20px; margin-top: 5px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 10px; overflow: hidden; }
+#gauge-fill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #2e9e8b, #ffcf5c 70%, #e04a2a); }
+#gauge-zone { position: absolute; top: 0; bottom: 0; background: rgba(60,255,160,.45); border-left: 3px solid #50ffaa; border-right: 3px solid #50ffaa; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); display: none; }
+#spot-readout { width: 250px; font-size: 15px; color: #c9d6f5; }
+#spot-readout b { color: #ffd98a; }
+#spot-readout span { display: block; font-size: 13px; color: #93a5cf; margin-top: 2px; }
